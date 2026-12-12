@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="ru"><head>
+<html lang="ru">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Library</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Cpath%20d='M32%206%204%2030h8v26h16V40h8v16h16V30h8z'%20fill='%2342a5f5'%20stroke='%231e88e5'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="claude:search" content="A simple roster app for a church Sunday school: lists of children by group, family, age and birthday, plus church members, archive and change log. A quiet sidebar, a search and filter toolbar and one clean table; export to Excel, print or copy. Similar to a class register or membership database.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm and quiet, an office register for a Sunday school, not a dashboard
    IDEA: a clean paper roster: white sheet, thin rules, one accent colour
@@ -307,9 +308,9 @@ body.hassub .vh:not(:has(> :not(h2))){display:none}
 </head>
 <body>
 <div class="app">
-<aside><h1 id="ttl"></h1><div class="dd gs"><input id="gq" type="search" autocomplete="off" aria-label="search"><ul id="gql" hidden=""></ul></div><nav class="tabs" id="tabs"></nav>
-  <div class="foot"><button class="btn sm" id="ghbtn" data-act="ghPush" hidden=""></button><span class="status" id="status"><i></i><span></span></span><button class="btn sm ghost" data-act="lang" id="langbtn"></button></div></aside>
-<main><nav class="subtabs" id="sub" hidden=""></nav><div id="main"></div></main>
+<aside><h1 id="ttl"></h1><div class="dd gs"><input id="gq" type="search" autocomplete="off" aria-label="search"><ul id="gql" hidden></ul></div><nav class="tabs" id="tabs"></nav>
+  <div class="foot"><button class="btn sm" id="ghbtn" data-act="ghPush" hidden></button><span class="status" id="status"><i></i><span></span></span><button class="btn sm ghost" data-act="lang" id="langbtn"></button></div></aside>
+<main><nav class="subtabs" id="sub" hidden></nav><div id="main"></div></main>
 </div>
 <dialog id="dlg"></dialog>
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
@@ -469,6 +470,8 @@ Object.assign(T.ru,{ghT:"☁ Публикация на GitHub",ghH:"Сайт и 
 Object.assign(T.en,{ghT:"☁ Publishing to GitHub",ghH:"The site and the data live in your GitHub repository. The data (data.json) is encrypted with your password: even with the repository open it can't be read without it. The site opens on any device with the password and changes are saved back, so every device sees the same data.",ghNeedKey:"Set an encryption password first (section above): data can't be published without it.",ghOwner:"GitHub login",ghRepo:"Repository name",ghTok:"GitHub access token",ghTokKeep:"empty — keep the current one",ghAuto:"Save to GitHub automatically (30 seconds after a change)",ghPub:"🚀 Publish the site",ghSaveCfg:"Save settings",ghUpd:"⬆ Update the program from a file",ghUrlL:"Site address:",ghLast:"Last saved to GitHub:",ghNever:"not yet",ghPubH:"Publish the site uploads both the program (index.html) and the data (data.json) — for the first set-up. After that data is saved with ☁ Save on the left or by itself. Upload a new program version with Update the program from a file.",ghBtn:"☁ Save",ghBtnOk:"☁ Saved",ghBusy:"☁ Saving…",ghDone:"Saved to GitHub",ghPubDone:"The site is published. In 1–2 minutes it opens at {u}",ghUpdDone:"The program on the site is updated. Reload the site in a minute.",ghBadFile:"This is not a Library program file.",ghCfgSaved:"Publishing settings saved",ghNeedCfg:"Fill in the login, repository and token.",ghConfQ:"GitHub has newer data saved from another device. Overwrite it with the data from this device?",ghOver:"Overwrite",ghLoadQ:"Load the data from GitHub instead? Changes on this device not yet saved to GitHub will be lost.",ghLoad:"Load from GitHub",ghE401:"GitHub rejected the token: it is wrong or expired.",ghE403:"The token can't write to this repository (Contents: Read and write is needed).",ghE404:"Repository not found. Create it on GitHub or check the login and name.",ghENet:"No connection to GitHub. Check the internet.",ghEOther:"GitHub error",ghPagesH:"If the site doesn't open: in the repository on GitHub open Settings → Pages, pick the main branch and press Save.",ghUnsaved:"There are changes not saved to GitHub",ghNoEncOff:"Encryption can't be removed while publishing to GitHub is set up."});
 Object.assign(T.ru,{bAllB:"Все дни рождения",bSort:"Сортировка",bsNext:"ближайшие сначала",bsYear:"по дню рождения в году (янв → дек)",bsOld:"по дате рождения: старшие сначала",bsYoung:"по дате рождения: младшие сначала",bsAbc:"по алфавиту",ppT:"Отчество в списке",ppH:"Отметьте тех, у кого в списке нужно печатать отчество. У остальных печатаются только фамилия и имя (как в плане служений).",ppAll:"Отметить всех",ppNone:"Снять все",ppNo:"отчество не указано",ppCnt:"с отчеством: {n} из {m}"});
 Object.assign(T.en,{bAllB:"All birthdays",bSort:"Sort",bsNext:"next first",bsYear:"by birthday in the year (Jan → Dec)",bsOld:"by birth date: oldest first",bsYoung:"by birth date: youngest first",bsAbc:"alphabetical",ppT:"Patronymic in the list",ppH:"Tick those whose patronymic should be printed in the list. Others get surname and name only (as in the service plan).",ppAll:"Tick all",ppNone:"Untick all",ppNo:"no patronymic recorded",ppCnt:"with patronymic: {n} of {m}"});
+Object.assign(T.ru,{stT:"Стартовая вкладка на этом устройстве",stLast:"последняя открытая",stDef:"по умолчанию (Дети → Все)",stH:"Какая вкладка открывается при запуске приложения. Запоминается для этого устройства и браузера: на телефоне и компьютере можно выбрать разное.",stSaved:"Стартовая вкладка сохранена"});
+Object.assign(T.en,{stT:"Start tab on this device",stLast:"the last one opened",stDef:"default (Children → All)",stH:"Which tab opens when the app starts. Kept for this device and browser: phone and computer can differ.",stSaved:"Start tab saved"});
 let LANG="ru";
 try{LANG=localStorage.getItem("kids-lang")||"ru"}catch(e){}
 const t=k=>(T[LANG][k]!==undefined?T[LANG][k]:T.ru[k]);
@@ -930,7 +933,8 @@ function renderSetup(){
    '<div class="bar" style="margin-top:8px"><button class="btn" data-act="rsAdd">'+t("rsAdd")+"</button></div></div>"+
    '<div class="sec"><h2>'+t("data")+'</h2></div><div class="panel"><p class="hint" style="margin:0 0 8px">'+t("dataHint")+'</p><div class="cprow"><button class="btn cpb" data-act="offline">'+t("cpOff")+'</button><span class="hint">'+t("cpOffH")+'</span></div><div class="cprow"><button class="btn cpb" data-act="backup">'+t(store.key?"enBak":"cpBak")+'</button><span class="hint">'+t("cpBakH")+'</span></div>'+(store.key?'<div class="cprow"><button class="btn" data-act="backupPlain">'+t("enPlain")+'</button><span class="hint">'+t("enPlainH")+"</span></div>":"")+'<div class="bar" style="margin-top:10px"><label class="btn" for="rest">'+t("restore")+'</label><input id="rest" type="file" accept=".json,application/json" hidden></div></div>'+
     (store.mode==="local"?encPanel()+ghPanel():'<div class="sec"><h2>'+t("pwSec")+'</h2></div><div class="panel"><p class="hint" style="margin:0 0 10px">'+(S.pw?t("pwOn"):t("pwNone"))+" "+t("pwHint")+'</p><form class="pwf" id="pwf" onsubmit="return false">'+(S.pw?'<input type="password" class="inp" id="pwc" placeholder="'+t("pwCur")+'" autocomplete="current-password">':"")+'<input type="password" class="inp" id="pwn" placeholder="'+t("pwNew")+'" autocomplete="new-password"><input type="password" class="inp" id="pwr" placeholder="'+t("pwRep")+'" autocomplete="new-password"></form><div class="bar" style="margin-top:10px"><button class="btn pri" data-act="pwSet">'+t(S.pw?"pwChg":"pwSet")+"</button>"+(S.pw?'<button class="btn ghost danger" data-act="pwDel">'+t("pwDel")+'</button><button class="btn ghost" data-act="pwOut">'+t("pwOut")+"</button>":"")+"</div></div>")+
-   '<div class="sec"><h2>'+t("view")+'</h2></div><div class="panel"><div class="bar"><button class="btn" data-act="compact">'+t(document.body.classList.contains("compact")?"compactOff":"compactOn")+'</button><button class="btn" data-act="mob">'+t(document.body.classList.contains("mob")?"desktop":"mobile")+"</button></div></div>";
+   '<div class="sec"><h2>'+t("view")+'</h2></div><div class="panel"><div class="field" style="max-width:420px;margin-bottom:6px"><label for="stsel">'+t("stT")+'</label><select id="stsel" class="inp">'+opt("",t("stDef"),stGet(STK))+opt("last",t("stLast"),stGet(STK))+
+   [["kids","kidsTab"],["mem","church"],["","planNav"],["set","setup"]].map(([sx,l])=>sx?'<optgroup label="'+esc(t(l))+'">'+NAV.filter(x=>x.s===sx).map(x=>opt(x.id,t(l)+" → "+t(x.l),stGet(STK))).join("")+"</optgroup>":opt("plan",t("planNav"),stGet(STK))+opt("archive",t("archive"),stGet(STK))).join("")+'</select><p class="hint" style="margin:6px 0 10px">'+t("stH")+'</p></div><div class="bar"><button class="btn" data-act="compact">'+t(document.body.classList.contains("compact")?"compactOff":"compactOn")+'</button><button class="btn" data-act="mob">'+t(document.body.classList.contains("mob")?"desktop":"mobile")+"</button></div></div>";
   $("#main").innerHTML=h;
 }
 function encPanel(){const on=!!store.key;
@@ -1247,6 +1251,7 @@ document.addEventListener("change",async e=>{const el=e.target;if(el.id!=="ghup"
   try{await ghPutFile("index.html",txt.replace(/<script>window\.SEED_ID=[\s\S]*?<\/script>/,""),"Library: новая версия программы");toast(t("ghUpdDone"))}catch(x){toast(x.message)}});
 window.addEventListener("beforeunload",e=>{if(ghOn()&&ghUns()){e.preventDefault();e.returnValue=""}});
 Object.assign(ACT,{ppAll(el){const v=el.dataset.v==="1";memberAll().filter(x=>(x.st==="m"||x.st==="t")&&x.p).forEach(x=>ppSet(x.id,v));renderMemPrint()}});
+document.addEventListener("change",e=>{if(e.target.id!=="stsel")return;try{if(e.target.value)localStorage.setItem(STK,e.target.value);else localStorage.removeItem(STK)}catch(x){}toast(t("stSaved"))});
 let dragId=null;
 let dragM=null;
 document.addEventListener("dragstart",e=>{const r=e.target.closest&&e.target.closest("tr.mrow[draggable]");if(r){dragM=r.dataset.mid;try{e.dataTransfer.setData("text/plain",dragM);e.dataTransfer.effectAllowed="move"}catch(x){}return}
@@ -2022,7 +2027,12 @@ async function mpHtml(){const doc='<!DOCTYPE html><html lang="ru"><head><meta ch
 Object.assign(ACT,{mpPrev(){mpOpen()},async mpPdf(){await mpPdf()},async mpHtml(){await mpHtml()},async mpReset(){if(await ask(t("mpReset")+"?",t("yes"))){MP().last=MP_LAST;MP().lastHtml=mpTxt2Html(MP_LAST);MP().lfs="auto";store.save("config")}renderMemPrint()}});
 document.addEventListener("input",e=>{const el=e.target;if(!el.dataset||el.dataset.mp===undefined)return;MP()[el.dataset.mp]=el.dataset.mp==="cells"?+el.value:el.value;if(el.dataset.mp==="lfs")return;store.save("config");if(el.dataset.mp==="cells")renderMemPrint()});
 
-function route(){V.colOpen=false;if($("#pvw"))plClosePreview();const h=location.hash.replace("#","");const n=NAV.find(x=>x.id===h)||NAV[0];TAB=n.id;V.msx=TAB==="brothers"?"m":"";if(n.p)setPreset(n.p);render();window.scrollTo(0,0)}
+const STK="lib-start",LTK="lib-lasttab";
+function stGet(k){try{return localStorage.getItem(k)||""}catch(e){return""}}
+function stStart(){const v=stGet(STK),id=v==="last"?stGet(LTK):v;return NAV.find(x=>x.id===id)?id:""}
+function route(){V.colOpen=false;if($("#pvw"))plClosePreview();let h=location.hash.replace("#","");
+  if(!h&&!route.done){const sid=stStart();if(sid){h=sid;try{history.replaceState(null,"","#"+sid)}catch(e){}}}route.done=1;
+  const n=NAV.find(x=>x.id===h)||NAV[0];TAB=n.id;try{localStorage.setItem(LTK,TAB)}catch(e){}V.msx=TAB==="brothers"?"m":"";if(n.p)setPreset(n.p);render();window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);
 const flushNow=()=>{if(Object.keys(store.dirty).length){clearTimeout(store.timer);store.flush()}};
 window.addEventListener("pagehide",flushNow);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flushNow()});
@@ -2057,4 +2067,6 @@ async function start(){
   catch(e){$("#main").innerHTML='<div class="panel empty">'+t("loadFail")+' <button class="btn" id="retry">'+t("retry")+"</button></div>";$("#retry").onclick=start}
 }
 start();
-</script></body></html>
+</script>
+</body>
+</html>
